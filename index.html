@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sara Gaming</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle, #0f2027, #000);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* SCREENS */
+.screen{
+  display:none;
+  height:100vh;
+  width:100%;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.active{display:flex;}
+
+/* GLOW TEXT */
+.glow{
+  font-size:2.6em;
+  color:#00ffea;
+  text-shadow:0 0 15px #00ffea,0 0 30px #00ffea;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+}
+
+.small{
+  opacity:0.7;
+  margin-top:10px;
+}
+
+/* BUTTON */
+button{
+  margin-top:30px;
+  padding:12px 28px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  background:#00ffea;
+  color:black;
+  font-weight:bold;
+}
+
+/* CAKE */
+.cake{
+  font-size:80px;
+  animation:bounce 1.2s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+
+/* IMAGE */
+img{
+  width:75%;
+  max-width:300px;
+  border-radius:20px;
+  box-shadow:0 0 25px #ff5fd7;
+}
+
+/* TEXT */
+.text{
+  padding:20px;
+  font-size:16px;
+  line-height:1.7;
+}
+
+/* HEART RAIN */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  color:#ff4d6d;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* FIREWORKS */
+.firework{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+  <div class="glow">Initializing Birthday 🎮</div>
+  <div class="small">Please wait...</div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+  <div class="glow">Happy Birthday</div>
+  <div style="font-size:2em;margin-top:10px;">Sara Gaming 🎮❤️</div>
+  <button onclick="next(3)">Next ▶</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+  <div class="cake">🎂</div>
+  <div class="small">Tap to cut the cake</div>
+  <button onclick="next(4)">Cut Cake 🎉</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+  <img src="sara.jpg" alt="Sara">
+  <div class="text" id="typing"></div>
+</div>
+
+<audio id="bgm" src="music.mp3" loop></audio>
+
+<script>
+let played=false;
+
+/* AUTO START */
+setTimeout(()=>next(2),2000);
+
+/* NEXT SCREEN */
+function next(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+
+  if(!played){
+    document.getElementById("bgm").play().catch(()=>{});
+    played=true;
+  }
+
+  if(n===4){
+    typeText();
+    startAutoFireworks();
+  }
+}
+
+/* TYPING EFFECT */
+const text = `I must have done some good deeds in my previous life,
+because I found a gem like you in this one 🥰
+
+Having you in my life feels like Allah’s blessing.
+
+Happy Birthday 🤍
+Allah Ta’ala aapko hamesha khush aur blessed rakhe.`;
+
+let i=0;
+function typeText(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText,40);
+  }
+}
+
+/* HEART RAIN */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* FIREWORKS */
+function fireworks(){
+  for(let i=0;i<20;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    f.style.left="50%";
+    f.style.top="50%";
+    f.style.setProperty("--x",(Math.random()*300-150)+"px");
+    f.style.setProperty("--y",(Math.random()*300-150)+"px");
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+function startAutoFireworks(){
+  setInterval(fireworks,2500);
+}
+</script>
+
+</body>
+</html>
